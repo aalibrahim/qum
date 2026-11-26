@@ -49,6 +49,7 @@ h1{font-family:var(--quran);font-weight:400;font-size:clamp(5.5rem,13vw,9rem);li
 .pill.gold{background:linear-gradient(180deg,#f6dc9a,var(--gold));color:#231a05;box-shadow:0 10px 40px -12px rgba(236,201,120,.7)}
 .pill.ghost{border:1px solid var(--line);color:var(--ink);background:var(--card)}
 .pill small{font-weight:500;opacity:.75}
+.trynote{color:var(--faint);font-size:.85rem;margin:.9rem 0 0}
 .badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem;padding:0;list-style:none;color:var(--soft);font-size:.9rem}
 .badges li{border:1px solid var(--line);border-radius:999px;padding:.15rem .8rem;background:rgba(255,255,255,.04)}
 
@@ -140,6 +141,7 @@ details p{color:var(--soft);margin:.5rem 0 0}
 
 .en{background:rgba(9,13,32,.45);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:2.6rem 0}
 .en h2{font-size:1.4rem}
+.en h3{font-size:1.1rem;margin:1.2rem 0 0}
 .en p{color:var(--soft);margin:.4rem 0}
 
 footer{background:rgba(9,13,32,.72);padding:2.2rem 0 2.6rem;font-size:.92rem;color:var(--soft)}
