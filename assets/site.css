@@ -186,3 +186,12 @@ footer p{margin:.2rem 0}
   .reveal{opacity:1;transform:none;transition:none}
   .verse span,.moons svg{transition:none}
 }
+
+/* Language switch in the header, and what left-to-right (English) pages need. */
+header.top nav a.lang{color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:0 .7rem}
+html[dir=ltr] body{line-height:1.7}
+html[dir=ltr] h1 .latin{display:inline-block;font:800 1.7rem/1.2 var(--sans);letter-spacing:.02em;color:var(--soft);text-shadow:none;margin-inline-start:1.1rem}
+html[dir=ltr] .step .n{font-family:var(--sans);font-weight:800;font-size:1.6rem;line-height:1.5}
+html[dir=ltr] .dial input[type=range]{direction:ltr}
+html[dir=ltr] .doc h1{font-family:var(--sans)}
+html[dir=ltr] .nightverse{text-align:center}

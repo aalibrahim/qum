@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qum: the Fajr alarm that does not stop until you recite a verse</title>
+<meta name="description" content="Qum is a free app that helps you wake up for Fajr prayer and the night prayer: an alarm that knows Fajr time in your city and does not stop until you recite the verse aloud. Try it now on iPhone; coming soon to Android.">
+<link rel="canonical" href="https://aalibrahim.github.io/qum/en/">
+<link rel="alternate" hreflang="ar" href="https://aalibrahim.github.io/qum/">
+<link rel="alternate" hreflang="en" href="https://aalibrahim.github.io/qum/en/">
+<link rel="alternate" hreflang="x-default" href="https://aalibrahim.github.io/qum/">
+<meta name="theme-color" content="#090d20">
+<meta property="og:title" content="Qum: Fajr and night prayer alarm">
+<meta property="og:description" content="An alarm for Fajr and another for the night prayer that do not stop until you recite the verse aloud. Free, with no ads and no accounts.">
+<meta property="og:image" content="https://aalibrahim.github.io/qum/assets/icon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aalibrahim.github.io/qum/en/">
+<meta property="og:site_name" content="Qum">
+<meta name="twitter:card" content="summary">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<link rel="icon" href="../assets/icon-180.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/site.css">
+<!--LD-->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Qum", "alternateName": ["قُم", "Qum: Fajr alarm"], "url": "https://aalibrahim.github.io/qum/en/", "image": "https://aalibrahim.github.io/qum/assets/icon-512.png", "description": "Qum is a free app that helps you wake up for Fajr prayer and the night prayer: an alarm that knows Fajr time in your city and does not stop until you recite the verse aloud. Try it now on iPhone; coming soon to Android.", "applicationCategory": "LifestyleApplication", "operatingSystem": "iOS 26.1+, Android 8+", "inLanguage": ["ar", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does Qum help me wake up for Fajr prayer?", "acceptedAnswer": {"@type": "Answer", "text": "The hardest part of waking up for Fajr is the first moment, when you silence the alarm half asleep and go back to sleep. Qum does not stop at the tap of a button: it asks you to recite a verse aloud, and by the time you have recited it you are really awake, so getting up to pray is closer. Read nine practical strategies to wake up for Fajr."}}, {"@type": "Question", "name": "How do I try Qum now?", "acceptedAnswer": {"@type": "Answer", "text": "Qum is in testing. On iPhone, install Apple's TestFlight app and then open the beta link. The Android version opens for testing on Google Play soon."}}, {"@type": "Question", "name": "Do I have to know the verse by heart or recite with tajweed?", "acceptedAnswer": {"@type": "Answer", "text": "No. The verse is written in front of you on the screen, and it is enough to read all of it in a clear voice. You can hear it recited first with the “Listen to the verse” button. Qum is forgiving of small mistakes and of slow reading."}}, {"@type": "Question", "name": "What if I cannot recite?", "acceptedAnswer": {"@type": "Answer", "text": "After three attempts you can stop the alarm by photographing your prayer rug, whose photo you saved in the app, and you can ask for five silent minutes to make wudu before taking the photo. If you have not saved a photo, after more attempts a button appears that stops the alarm when you press and hold it for half a minute."}}, {"@type": "Question", "name": "What if I am awake before the alarm?", "acceptedAnswer": {"@type": "Answer", "text": "From half an hour before the alarm or the Fajr adhan, whichever is earlier, the home screen shows a card that asks “Awake before the alarm?”. Recite the morning's verse from it: that day's Fajr alarm then does not ring, the morning counts for you, and a card tells you “Today's Fajr alarm is stopped”."}}, {"@type": "Question", "name": "How is a third of the night calculated?", "acceptedAnswer": {"@type": "Answer", "text": "The night runs from Maghrib to Fajr and is divided into three equal parts. Qum calculates them for your city every night, so the time of each third changes with the length of the night."}}, {"@type": "Question", "name": "Is the night prayer alarm mandatory?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is off until you turn it on from the home screen, and it does not affect the Fajr alarm or its streak."}}, {"@type": "Question", "name": "Does it ring when the phone is silent?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Qum rings with the phone's alarm sound, so it is heard in silent mode. On iPhone it is heard in a Focus as well."}}, {"@type": "Question", "name": "The Fajr time does not match my mosque's calendar. What should I do?", "acceptedAnswer": {"@type": "Answer", "text": "In Settings, choose the calculation method used in your country, or adjust the Fajr time by minutes until it matches your mosque's calendar."}}, {"@type": "Question", "name": "Which devices are supported?", "acceptedAnswer": {"@type": "Answer", "text": "iPhone with iOS 26.1 or later, and Android phones with Android 8 or later. The interface is available in Arabic and English: you choose the language in the first step of setup and can change it in Settings. The verses are always shown and recited in Arabic."}}, {"@type": "Question", "name": "Why is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Because it is a non-profit project. It has no ads, no subscriptions and no purchases."}}]}</script>
+<!--/LD-->
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="../assets/icon-180.png" alt="" width="32" height="32"><span lang="ar">قُم</span></a>
+    <nav>
+      <a class="hide" href="#how">How it works</a>
+      <a class="hide" href="#qiyam">Night prayer</a>
+      <a class="hide" href="#moon">Streak moon</a>
+      <a href="#privacy">Privacy</a>
+      <a href="support.html">Support</a>
+      <a class="lang" href="../index.html" lang="ar" hreflang="ar">العربية</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Fajr and night prayer alarm · iPhone and Android</p>
+      <h1><span lang="ar" dir="rtl">قُم</span><span class="latin">Qum</span></h1>
+      <p class="lead">An alarm that does not stop until you recite the verse aloud.</p>
+      <p class="sub">Qum knows Fajr time in your city and wakes you for it at the time you choose, and wakes you for the night prayer in the third of the night you choose. By the time you have recited the verse aloud you are really awake, and getting up is closer.</p>
+      <div class="cta" id="try">
+        <a class="pill gold" href="https://testflight.apple.com/join/AaapAV1d" rel="noopener" data-track="testflight-hero-en">Try it on iPhone <small>TestFlight</small></a>
+        <span class="pill ghost" data-store="android">Android <small>coming soon on Google Play</small></span>
+      </div>
+      <p class="trynote">Free beta. On iPhone it needs iOS 26.1 or later and Apple's TestFlight app.</p>
+      <p class="trynote">The app is available in English and Arabic. The verses are always shown and recited in Arabic.</p>
+      <ul class="badges">
+        <li>Free, non-profit</li><li>No ads</li><li>No accounts</li><li>Recitation stays on your phone</li>
+      </ul>
+    </div>
+    <div class="stage">
+      <svg class="bigmoon" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="46" fill="rgba(255,255,255,.07)"/>
+        <path id="heroMoon" fill="#ecc978"/>
+      </svg>
+      <div class="phone tilt"><img src="../assets/en/home.webp" width="660" height="1435" alt="Qum's home screen: the wake-up time, the Fajr adhan time under it, and the Fajr and sunrise times"></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="center reveal">
+      <h2>Three steps between you and <em>Fajr prayer</em></h2>
+      <p class="intro">The hardest part of Fajr is the first moment. Qum is designed for that moment alone.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <div class="n">1</div>
+        <h3>It knows your Fajr time</h3>
+        <p>It calculates Fajr and sunrise for your city every day, by the calculation method used in your country, and you choose when to be woken.</p>
+        <div class="phone"><img loading="lazy" src="../assets/en/slider.webp" width="660" height="1435" alt="Choosing the wake-up time between Fajr and sunrise"></div>
+      </article>
+      <article class="step reveal">
+        <div class="n">2</div>
+        <h3>It rings as a real alarm</h3>
+        <p>It rings with your phone's alarm sound, so it is heard even when the phone is silent, and with it comes a verse that urges you to rise.</p>
+        <div class="phone"><img loading="lazy" src="../assets/en/alarm.webp" width="660" height="1435" alt="The alarm screen with the morning's verse"></div>
+      </article>
+      <article class="step reveal">
+        <div class="n">3</div>
+        <h3>You recite, and it stops</h3>
+        <p>The words light up one after another as the phone hears them, and the alarm stops when the verse is complete.</p>
+        <div class="phone"><img loading="lazy" src="../assets/en/reciting.webp" width="660" height="1435" alt="The words of the verse lighting up during recitation"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="verse">
+  <div class="wrap">
+    <div class="center reveal">
+      <h2>A verse every morning, <em>lit by your recitation</em></h2>
+      <p class="intro">More than 60 passages from the Holy Quran, all of them complete verses that urge you to rise, some of them for the night prayer. The verses are always shown and recited in Arabic. Try here how it looks; in the app it is your own voice that lights them up.</p>
+    </div>
+    <div class="versebox reveal">
+      <p class="verse" id="verseLine" lang="ar" dir="rtl"><!--VERSE--><span>أَقِمِ</span> <span>ٱلصَّلَوٰةَ</span> <span>لِدُلُوكِ</span> <span>ٱلشَّمْسِ</span> <span>إِلَىٰ</span> <span>غَسَقِ</span> <span>ٱلَّـيْلِ</span> <span>وَقُرْءَانَ</span> <span>ٱلْفَجْرِ ۖ</span> <span>إِنَّ</span> <span>قُرْءَانَ</span> <span>ٱلْفَجْرِ</span> <span>كَانَ</span> <span>مَشْهُودًۭا</span><!--/VERSE--></p>
+      <p class="ref"><!--REF-->Surah Al-Isra, verse 78<!--/REF--></p>
+      <p class="heard" id="heard" aria-live="polite">&nbsp;</p>
+      <button class="pill gold mic" id="play" type="button">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6.5-3.5a1 1 0 1 0-2 0 4.5 4.5 0 0 1-9 0 1 1 0 1 0-2 0 6.5 6.5 0 0 0 5.5 6.42V20.5H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.58a6.5 6.5 0 0 0 5.5-6.42Z"/></svg>
+        <span id="playLabel">Start reciting</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="time">
+  <div class="wrap">
+    <div class="center reveal">
+      <h2>You choose <em>when to be woken</em></h2>
+      <p class="intro">From half an hour before the adhan to a quarter of an hour before sunrise. In the app the adhan is marked on the slider, and a tap on its marker brings the alarm back to it. Move the slider here to try.</p>
+    </div>
+    <div class="dial reveal">
+      <div class="time" id="dialTime" dir="ltr">4:58</div>
+      <div class="rel" id="dialRel">Wakes you at the adhan</div>
+      <input id="dial" type="range" min="-30" max="64" step="1" value="0" aria-label="Wake-up time">
+      <div class="ends"><span>Half an hour before the adhan</span><span>A quarter of an hour before sunrise</span></div>
+      <p class="eg">Example only: Fajr 4:58 and sunrise 6:17. In the app the times are calculated for your city every day.</p>
+    </div>
+  </div>
+</section>
+
+<section id="qiyam">
+  <div class="wrap split">
+    <div class="reveal">
+      <h2>And a second alarm <em>for the night prayer</em></h2>
+      <p class="intro">Qum divides your night, from Maghrib to Fajr, into three thirds. Choose the third you rise in, and set the time later within it if you wish. It stops like the Fajr alarm: by reciting a verse, one of the night prayer verses. It is optional and independent of the Fajr alarm.</p>
+      <div class="thirds" role="group" aria-label="Third of the night">
+        <button type="button" data-third="0">First third</button>
+        <button type="button" data-third="1">Middle third</button>
+        <button type="button" data-third="2" class="on">Last third</button>
+      </div>
+      <div class="nightbar" aria-hidden="true"><i></i><i></i><i class="on"></i></div>
+      <p class="thirdtime"><span id="thirdTime" dir="ltr">1:22 AM</span> <small id="thirdLabel">start of the last third</small></p>
+      <p class="eg" style="color:var(--faint);font-size:.82rem">Example only: Maghrib 5:38 PM and Fajr 5:14 AM. In the app the thirds are calculated for your city every night.</p>
+      <blockquote class="nightverse">
+        <p class="verse small" lang="ar" dir="rtl"><!--NIGHTVERSE-->كَانُوا۟ قَلِيلًۭا مِّنَ ٱلَّـيْلِ مَا يَهْجَعُونَ ۝١٧ وَبِٱلْأَسْحَارِ هُمْ يَسْتَغْفِرُونَ<!--/NIGHTVERSE--></p>
+        <p class="ref"><!--NIGHTREF-->Surah Adh-Dhariyat, verses 17–18<!--/NIGHTREF--></p>
+      </blockquote>
+    </div>
+    <div class="phone reveal" style="width:min(16rem,70vw)"><img loading="lazy" src="../assets/en/qiyam.webp" width="660" height="1435" alt="The night prayer alarm card with the choice of third"></div>
+  </div>
+</section>
+
+<section id="moon">
+  <div class="wrap split">
+    <div class="reveal">
+      <h2>A moon for Fajr, <em>and stars for the night prayer</em></h2>
+      <p class="intro">Every morning you rise makes your moon brighter: a thin crescent after the first day, and a full moon after fourteen days in a row. It is the moon of your own streak, and does not follow the Hijri month. And for every night of qiyam a star twinkles around the moon. The sky starts clear, and a night you miss dims only one star. The night prayer is voluntary, so missing it does not break your Fajr streak.</p>
+      <div class="moons" id="moons" aria-hidden="true"></div>
+      <p class="count center" id="moonCount">&nbsp;</p>
+      <p class="stars center" id="stars7" aria-hidden="true"></p>
+    </div>
+    <div class="phone reveal" style="width:min(16rem,70vw)"><img loading="lazy" src="../assets/en/streak.webp" width="660" height="1435" alt="The streak card: the moon surrounded by the stars of the nights of qiyam, and the number of days in a row"></div>
+  </div>
+</section>
+
+<section id="more">
+  <div class="wrap">
+    <div class="center reveal">
+      <h2>Made with care, <em>for one purpose</em></h2>
+    </div>
+    <div class="grid">
+      <div class="cell reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <h3>Prayer times for your city</h3>
+        <p>It finds your city from your location, or you choose it from the list. You can change the calculation method or adjust Fajr by minutes to match your mosque's calendar.</p>
+      </div>
+      <div class="cell reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16Z"/><path d="M10 21h4"/></svg>
+        <h3>No need to open it every night</h3>
+        <p>It schedules the coming days' alarms in advance, and adjusts them as Fajr time changes day by day.</p>
+      </div>
+      <div class="cell reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12c2.5-3 5-3 8 0s5.500 3 8 0"/><path d="M4 7c2.500-3 5-3 8 0s5.500 3 8 0"/><path d="M4 17c2.500-3 5-3 8 0s5.500 3 8 0"/></svg>
+        <h3>Forgiving of your recitation</h3>
+        <p>A model built for recitation of the Holy Quran runs on your phone. It is enough to read the whole verse in a clear voice, even slowly.</p>
+      </div>
+      <div class="cell reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.500" width="18" height="13" rx="3"/><circle cx="12" cy="13" r="3.200"/><path d="M8.500 6.500 10 4h4l1.500 2.500"/></svg>
+        <h3>Your prayer rug when needed</h3>
+        <p>If reciting is not possible after three attempts, because of a hoarse voice for example, the alarm stops when you photograph your prayer rug.</p>
+      </div>
+      <div class="cell reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h10a4 4 0 0 1 4 4v10H9a4 4 0 0 1-4-4V5Z"/><path d="M9 10h6M9 14h4"/></svg>
+        <h3>Pin your verse</h3>
+        <p>The verse changes every morning, and you can pin a single verse if you like to start every day with it.</p>
+      </div>
+      <div class="cell reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg>
+        <h3>Calm tones at the loudness you choose</h3>
+        <p>Dawn birdsong, blackbird song, a babbling brook or sea waves. And you choose the loudness: quiet, medium or loud, and the ring can start faint and then rise.</p>
+      </div>
+      <div class="cell reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3.500L12 18V6L7.500 10H4Z"/><path d="M15.500 9a4 4 0 0 1 0 6"/><path d="M18 6.500a7.500 7.500 0 0 1 0 11"/></svg>
+        <h3>Listen, then recite</h3>
+        <p>The “Listen to the verse” button plays the verse recited by Sheikh Mishary Alafasy before you recite it.</p>
+      </div>
+      <div class="cell reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 17.500h2"/></svg>
+        <h3>Works without internet</h3>
+        <p>Prayer times are calculated and recitation is recognised on your phone, by a model bundled in the app. Internet is needed to find the name of your city from your location, and on iPhone if that model cannot run.</p>
+      </div>
+      <div class="cell reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.500 6v5.500c0 4.500 3.200 8 7.500 9.500 4.300-1.500 7.500-5 7.500-9.500V6L12 3Z"/><path d="m9 12 2.200 2.200L15.200 10"/></svg>
+        <h3>Completely free</h3>
+        <p>No subscriptions, no purchases and no ads. A non-profit app developed by a single developer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="honest">
+  <div class="wrap">
+    <div class="honest reveal">
+      <h2>To be honest</h2>
+      <p>On iPhone the system lets anyone silence a single ring from the lock screen, and no app can prevent that. So Qum rings again every three minutes, up to eight times, until you recite the verse. On Android the ringing continues until you recite the verse, and stops by itself after an hour and a half.</p>
+    </div>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <div class="center reveal">
+      <h2>Your privacy <em>is not up for negotiation</em></h2>
+      <p class="intro">Qum has no server and collects no data about you.</p>
+    </div>
+    <div class="grid">
+      <div class="cell reveal"><h3>Your voice stays on your phone</h3><p>Recitation is recognised on the phone itself, and no recording is kept. On iPhone, if the model cannot run, the app asks you before using Apple's speech recognition.</p></div>
+      <div class="cell reveal"><h3>Your location and photo stay with you</h3><p>Your location and the photo of your rug are kept on your phone only. To find the name of the city, the coordinates are sent to your phone's maps service (Apple's on iPhone, and Google's on most Android phones), and you can choose the city manually instead.</p></div>
+      <div class="cell reveal"><h3>Nothing tracks you</h3><p>No accounts, no ads and no analytics. This page, too, loads nothing from a third party.</p></div>
+    </div>
+    <p class="center reveal" style="margin-top:1.6rem"><a href="privacy.html">Read the full privacy policy</a></p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap narrow">
+    <h2 class="reveal">Frequently asked questions</h2>
+    <details class="reveal"><summary>How does Qum help me wake up for Fajr prayer?</summary><p>The hardest part of waking up for Fajr is the first moment, when you silence the alarm half asleep and go back to sleep. Qum does not stop at the tap of a button: it asks you to recite a verse aloud, and by the time you have recited it you are really awake, so getting up to pray is closer. Read <a href="../wake-up-for-fajr.html">nine practical strategies to wake up for Fajr</a>.</p></details>
+    <details class="reveal"><summary>How do I try Qum now?</summary><p>Qum is in testing. On iPhone, install Apple's TestFlight app and then open the <a href="https://testflight.apple.com/join/AaapAV1d" rel="noopener" data-track="testflight-faq-en">beta link</a>. The Android version opens for testing on Google Play soon.</p></details>
+    <details class="reveal"><summary>Do I have to know the verse by heart or recite with tajweed?</summary><p>No. The verse is written in front of you on the screen, and it is enough to read all of it in a clear voice. You can hear it recited first with the “Listen to the verse” button. Qum is forgiving of small mistakes and of slow reading.</p></details>
+    <details class="reveal"><summary>What if I cannot recite?</summary><p>After three attempts you can stop the alarm by photographing your prayer rug, whose photo you saved in the app, and you can ask for five silent minutes to make wudu before taking the photo. If you have not saved a photo, after more attempts a button appears that stops the alarm when you press and hold it for half a minute.</p></details>
+    <details class="reveal"><summary>What if I am awake before the alarm?</summary><p>From half an hour before the alarm or the Fajr adhan, whichever is earlier, the home screen shows a card that asks “Awake before the alarm?”. Recite the morning's verse from it: that day's Fajr alarm then does not ring, the morning counts for you, and a card tells you “Today's Fajr alarm is stopped”.</p></details>
+    <details class="reveal"><summary>How is a third of the night calculated?</summary><p>The night runs from Maghrib to Fajr and is divided into three equal parts. Qum calculates them for your city every night, so the time of each third changes with the length of the night.</p></details>
+    <details class="reveal"><summary>Is the night prayer alarm mandatory?</summary><p>No. It is off until you turn it on from the home screen, and it does not affect the Fajr alarm or its streak.</p></details>
+    <details class="reveal"><summary>Does it ring when the phone is silent?</summary><p>Yes. Qum rings with the phone's alarm sound, so it is heard in silent mode. On iPhone it is heard in a Focus as well.</p></details>
+    <details class="reveal"><summary>The Fajr time does not match my mosque's calendar. What should I do?</summary><p>In Settings, choose the calculation method used in your country, or adjust the Fajr time by minutes until it matches your mosque's calendar.</p></details>
+    <details class="reveal"><summary>Which devices are supported?</summary><p>iPhone with iOS 26.1 or later, and Android phones with Android 8 or later. The interface is available in Arabic and English: you choose the language in the first step of setup and can change it in Settings. The verses are always shown and recited in Arabic.</p></details>
+    <details class="reveal"><summary>Why is it free?</summary><p>Because it is a non-profit project. It has no ads, no subscriptions and no purchases.</p></details>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wrap center">
+    <h2 class="reveal">Qum in <em>half a minute</em></h2>
+    <video class="reveal clip" controls playsinline preload="none" poster="../assets/poster.webp" width="443" height="960">
+      <source src="../assets/qum-preview.mp4" type="video/mp4">
+    </video>
+    <p class="reveal" style="color:var(--faint);font-size:.85rem">The video has no sound. It shows the app's Arabic interface.</p>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap reveal">
+    <h2 lang="ar" dir="rtl"><!--CLOSING-->قُمِ ٱلَّـيْلَ إِلَّا قَلِيلًۭا<!--/CLOSING--></h2>
+    <p><!--CLOSINGREF-->Surah Al-Muzzammil, verse 2<!--/CLOSINGREF--></p>
+    <div class="cta" id="try2">
+        <a class="pill gold" href="https://testflight.apple.com/join/AaapAV1d" rel="noopener" data-track="testflight-final-en">Try it on iPhone <small>TestFlight</small></a>
+        <span class="pill ghost" data-store="android">Android <small>coming soon on Google Play</small></span>
+      </div>
+      <p class="trynote">Free beta. On iPhone it needs iOS 26.1 or later and Apple's TestFlight app.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p><strong>Qum</strong> · Fajr and night prayer alarm · a free, non-profit app</p>
+      <p>The text of the Holy Quran is from the <a href="https://tanzil.net" rel="noopener">Tanzil Project</a>, reproduced letter for letter with no change, and shown in the Amiri Quran font.</p>
+      <p>Recitation is recognised by the open Tarteel model, and prayer times are calculated by the Adhan library. The recited audio is by Sheikh Mishary Alafasy, from EveryAyah recordings.</p>
+    </div>
+    <nav>
+      <a href="../wake-up-for-fajr.html">How to wake up for Fajr</a>
+      <a href="../fajr.html" lang="ar">كيف أستيقظ للفجر؟</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+  function ar(n){ return String(n); }   // Western digits on the English page
+
+  // A waxing moon lit on the right. f = 0 (new) … 1 (full).
+  function moonPath(f, c, r){
+    f = Math.max(0.02, Math.min(1, f));
+    var rx = Math.abs(1 - 2 * f) * r;
+    return 'M' + c + ' ' + (c - r) + ' A' + r + ' ' + r + ' 0 0 1 ' + c + ' ' + (c + r) +
+           ' A' + rx.toFixed(2) + ' ' + r + ' 0 0 ' + (f < 0.5 ? 0 : 1) + ' ' + c + ' ' + (c - r) + 'Z';
+  }
+
+  // Sky and hero moon follow the scroll: night at the top, dawn at the bottom.
+  var heroMoon = document.getElementById('heroMoon');
+  function onScroll(){
+    var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    var p = Math.min(1, Math.max(0, scrollY / max));
+    root.style.setProperty('--p', p.toFixed(3));
+    heroMoon.setAttribute('d', moonPath(0.14 + Math.min(1, scrollY / (innerHeight * 0.9)) * 0.86, 50, 46));
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  // Stars
+  var cv = document.getElementById('stars'), ctx = cv.getContext('2d'), stars = [];
+  function sizeStars(){
+    var d = Math.min(2, devicePixelRatio || 1);
+    cv.width = innerWidth * d; cv.height = innerHeight * d;
+    stars = [];
+    var n = Math.round(innerWidth * innerHeight / 7000);
+    for (var i = 0; i < n; i++) stars.push({x:Math.random()*cv.width, y:Math.random()*cv.height*0.85, r:(Math.random()*1.1+0.3)*d, a:Math.random()*0.6+0.25, s:Math.random()*0.0016+0.0004, o:Math.random()*6.28});
+    drawStars(0);
+  }
+  function drawStars(t){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for (var i = 0; i < stars.length; i++){
+      var s = stars[i];
+      ctx.globalAlpha = reduce ? s.a : s.a * (0.6 + 0.4 * Math.sin(t * s.s + s.o));
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+    }
+  }
+  sizeStars();
+  var resizeTimer; addEventListener('resize', function(){ clearTimeout(resizeTimer); resizeTimer = setTimeout(sizeStars, 150); });
+  if (!reduce) (function loop(t){ drawStars(t); requestAnimationFrame(loop); })(0);
+
+  // Reveal on scroll
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // Verse: words light up as if being recited.
+  var words = [].slice.call(document.querySelectorAll('#verseLine span'));
+  var heard = document.getElementById('heard'), play = document.getElementById('play'), label = document.getElementById('playLabel');
+  var timer = null, playing = false;
+  function stop(){ clearTimeout(timer); playing = false; label.textContent = 'Start reciting'; reset(); }
+  function reset(){ words.forEach(function(w){ w.classList.remove('on'); }); heard.className = 'heard'; heard.innerHTML = '&nbsp;'; }
+  function recite(){
+    clearTimeout(timer); reset();
+    playing = true; label.textContent = 'Stop';
+    var i = 0;
+    (function next(){
+      if (i < words.length){
+        words[i].classList.add('on'); i++;
+        heard.textContent = 'Heard ' + ar(i) + ' of ' + ar(words.length) + ' words';
+        timer = setTimeout(next, reduce ? 0 : 520 + Math.random() * 260);
+      } else {
+        heard.textContent = 'May Allah accept from you. The alarm has stopped.'; heard.className = 'heard done';
+        label.textContent = 'Try again'; playing = false;
+      }
+    })();
+  }
+  play.addEventListener('click', function(){ if (playing) stop(); else recite(); });
+  var once = new IntersectionObserver(function(es){ if (es[0].isIntersecting){ once.disconnect(); recite(); } }, {threshold:0.6});
+  once.observe(document.getElementById('verseLine'));
+
+  // Wake-time dial. Example times only: Fajr 4:58, sunrise 6:17.
+  var FAJR = 4 * 60 + 58, SUNRISE = 6 * 60 + 17;
+  var dial = document.getElementById('dial'), dialTime = document.getElementById('dialTime'), dialRel = document.getElementById('dialRel');
+  dial.max = SUNRISE - 15 - FAJR;
+  function minutes(n){
+    return n === 1 ? '1 minute' : ar(n) + ' minutes';
+  }
+  function showDial(){
+    var off = parseInt(dial.value, 10), t = FAJR + off;
+    var mm = t % 60;
+    dialTime.textContent = ar(Math.floor(t / 60)) + ':' + ar(mm < 10 ? '0' + mm : mm);
+    dialRel.textContent = off === 0 ? 'Wakes you at the adhan'
+      : off < 0 ? 'Wakes you ' + minutes(-off) + ' before the adhan'
+      : 'Wakes you ' + minutes(off) + ' after the adhan, ' + minutes(SUNRISE - t) + ' before sunrise';
+    dial.setAttribute('aria-valuetext', dialTime.textContent + ', ' + dialRel.textContent);
+  }
+  dial.addEventListener('input', showDial); showDial();
+
+  // Fourteen moons, filling one morning at a time.
+  var moons = document.getElementById('moons'), count = document.getElementById('moonCount'), svgs = [];
+  for (var k = 1; k <= 14; k++){
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 40 40');
+    s.innerHTML = '<circle cx="20" cy="20" r="17" fill="rgba(255,255,255,.09)"/><path fill="#ecc978" d="' + moonPath(k / 14, 20, 17) + '"/>';
+    moons.appendChild(s); svgs.push(s);
+  }
+  function days(n){
+    return n === 1 ? '1 day' : ar(n) + ' days in a row';
+  }
+  function setMoons(n){
+    svgs.forEach(function(el, i){ el.classList.toggle('lit', i < n); el.classList.toggle('now', i === n - 1); });
+    count.textContent = n === 14 ? 'Full moon: ' + days(n) : days(n);
+  }
+  // A star for each night of qiyam in the last week; none to begin with.
+  var stars7 = document.getElementById('stars7');
+  function setStars(n){ stars7.textContent = ''; for (var i = 0; i < n; i++){ var st = document.createElement('span'); st.textContent = '✦'; st.className = 'lit'; stars7.appendChild(st); } if (!n) stars7.innerHTML = '&nbsp;'; }
+  setStars(0);
+
+  // Thirds of an example night: Maghrib 5:38 pm to Fajr 5:14 am.
+  var NIGHT = 17 * 60 + 38, NIGHTLEN = (24 * 60 + 5 * 60 + 14) - NIGHT;
+  var thirdNames = ['start of the first third', 'start of the middle third', 'start of the last third'];
+  var thirdButtons = [].slice.call(document.querySelectorAll('.thirds button')), bars = [].slice.call(document.querySelectorAll('.nightbar i'));
+  function showThird(k){
+    var t = Math.round(NIGHT + k * NIGHTLEN / 3) % (24 * 60), h = Math.floor(t / 60), m = t % 60;
+    var h12 = h % 12 === 0 ? 12 : h % 12;
+    document.getElementById('thirdTime').textContent = ar(h12) + ':' + ar(m < 10 ? '0' + m : m) + (h < 12 ? ' AM' : ' PM');
+    document.getElementById('thirdLabel').textContent = thirdNames[k];
+    thirdButtons.forEach(function(b, i){ b.classList.toggle('on', i === k); b.setAttribute('aria-pressed', i === k); });
+    bars.forEach(function(b, i){ b.classList.toggle('on', i === k); });
+  }
+  thirdButtons.forEach(function(b){ b.addEventListener('click', function(){ showThird(parseInt(b.getAttribute('data-third'), 10)); }); });
+  showThird(2);
+
+  var moonSeen = new IntersectionObserver(function(es){
+    if (!es[0].isIntersecting) return;
+    moonSeen.disconnect();
+    if (reduce){ setMoons(14); setStars(4); return; }
+    var n = 0; (function step(){ n++; setMoons(n); if (n % 3 === 0) setStars(n / 3); if (n < 14) setTimeout(step, 320); })();
+  }, {threshold:0.5});
+  moonSeen.observe(moons);
+})();
+</script>
+</body>
+</html>

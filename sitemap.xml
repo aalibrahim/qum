@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aalibrahim.github.io/qum/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://aalibrahim.github.io/qum/privacy.html</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://aalibrahim.github.io/qum/support.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://aalibrahim.github.io/qum/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://aalibrahim.github.io/qum/en/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://aalibrahim.github.io/qum/privacy.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://aalibrahim.github.io/qum/en/privacy.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://aalibrahim.github.io/qum/support.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://aalibrahim.github.io/qum/en/support.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://aalibrahim.github.io/qum/fajr.html</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://aalibrahim.github.io/qum/wake-up-for-fajr.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://aalibrahim.github.io/qum/wake-up-for-fajr.html</loc><lastmod>2026-11-27</lastmod></url>
 </urlset>

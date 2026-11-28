@@ -1,6 +1,6 @@
 # Qum (قُم)
 
-> Qum (Arabic: قُم, "Arise") is a free, not-for-profit alarm app for iPhone and Android that helps Muslims wake up for Fajr (the dawn prayer) and for qiyam al-layl (the night prayer). The alarm stops when the user recites a displayed Quran verse aloud. It has no ads and no accounts. Recitation is recognised on the phone by a bundled model; on iPhone only, if that model cannot run, the app asks before using Apple's speech recognition. The interface is Arabic only for now. The app is in beta testing.
+> Qum (Arabic: قُم, "Arise") is a free, not-for-profit alarm app for iPhone and Android that helps Muslims wake up for Fajr (the dawn prayer) and for qiyam al-layl (the night prayer). The alarm stops when the user recites a displayed Quran verse aloud. It has no ads and no accounts. Recitation is recognised on the phone by a bundled model; on iPhone only, if that model cannot run, the app asks before using Apple's speech recognition. The interface is available in Arabic and English (chosen in the first step of setup, changeable in Settings); the verses are always shown and recited in Arabic. The app is in beta testing.
 
 Key facts:
 - Calculates Fajr and sunrise for the user's city each day; the user chooses a wake time from 30 minutes before Fajr to 15 minutes before sunrise.
@@ -11,8 +11,9 @@ Key facts:
 
 ## Pages
 
-- [Qum home page](https://aalibrahim.github.io/qum/): what the app does, in Arabic with an English summary
+- [Qum home page, English](https://aalibrahim.github.io/qum/en/): what the app does
+- [Qum home page, Arabic](https://aalibrahim.github.io/qum/): the same page in Arabic
 - [How to wake up for Fajr: 9 practical strategies](https://aalibrahim.github.io/qum/wake-up-for-fajr.html): English guide
 - [كيف أستيقظ لصلاة الفجر؟ تسع طرق عملية](https://aalibrahim.github.io/qum/fajr.html): the same guide in Arabic
-- [Privacy policy](https://aalibrahim.github.io/qum/privacy.html)
-- [Support](https://aalibrahim.github.io/qum/support.html)
+- [Privacy policy](https://aalibrahim.github.io/qum/en/privacy.html) ([Arabic](https://aalibrahim.github.io/qum/privacy.html))
+- [Support](https://aalibrahim.github.io/qum/en/support.html) ([Arabic](https://aalibrahim.github.io/qum/support.html))
